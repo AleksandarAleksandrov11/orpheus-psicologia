@@ -44,12 +44,74 @@ export type Articulo = {
     | "pluma"
     | "diente"
     | "ventana"
-    | "brote";
+    | "brote"
+    | "balanza";
   alt: string;
   bloques: Bloque[];
 };
 
 export const ARTICULOS: Articulo[] = [
+  {
+    slug: "lo-que-logras-pesa-poco-lo-que-fallas-pesa-una-tonelada",
+    titulo: "Lo que logras pesa poco; lo que fallas pesa una tonelada",
+    tituloCorto: "Logros que pesan poco",
+    descripcion:
+      "Por qué minimizas tus logros y magnificas tus fallos, y cómo empezar a llevar una cuenta más justa contigo.",
+    entradilla:
+      "Apruebas, consigues, avanzas… y lo archivas en dos segundos. Un fallo, en cambio, se queda a vivir contigo semanas.",
+    categoria: "Autoexigencia",
+    fecha: "2026-11-30",
+    lectura: 3,
+    imagen: "balanza",
+    alt: "Una balanza antigua de brazos con dos platos, en un dibujo",
+    bloques: [
+      {
+        tipo: "p",
+        texto:
+          "Te dicen «enhorabuena, qué bien te ha salido» y tú contestas «ay, gracias, pero tampoco era para tanto». Sonríes, cambias de tema, y a los diez minutos ya estás pensando en lo siguiente que te queda pendiente.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Ahora imagina lo contrario. Una reunión en la que te trabaste con una frase, un mensaje que enviaste y que quizá sonó más seco de lo que querías, un proyecto que quedó al 90 %. Eso sí que lo guardas. Y con una nitidez increíble: la cara que puso la otra persona, lo que deberías haber dicho, lo que estará pensando de ti. Te acompaña en la ducha, en el sofá y a las tres de la madrugada, justo cuando por fin podrías estar tranquila.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Si te pasa esto, no eres exagerada. Lo que ocurre es que llevas una contabilidad muy particular, y casi nadie nos ha explicado nunca cómo funciona.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Cuando algo sale bien, lo apuntas en la columna de «lo normal»: era mi trabajo, cualquiera lo habría hecho, tuve suerte. Cuando algo sale mal, lo apuntas en otra columna, la de «lo que demuestra cómo soy». Lo bueno se queda en neutro y lo malo se convierte en prueba. Con esas reglas la balanza no puede inclinarse a tu favor jamás, por mucho que te esfuerces, porque lo que sumas no cuenta y lo que fallas pesa el doble.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Y lo hacemos por algo que tiene bastante lógica. A todas nos resulta más fácil fijarnos en lo que sale mal que en lo que sale bien, es una manera antigua que tiene la mente de protegernos: «mira bien esto, que no vuelva a pasar». En las personas autoexigentes, además, se suma algo que se aprende por el camino: la idea de que si te quedas disfrutando de lo conseguido bajas la guardia, y si bajas la guardia dejarás de dar la talla. Así que el fallo suena como una alarma y el logro, que no avisa de nada, ni lo oyes.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Lo que no se ve es el precio. Cuando tus logros no se registran, la confianza no se acumula. Por eso hay mujeres con una trayectoria enorme que siguen sintiéndose a un error de que alguien descubra que «no eran para tanto». No les falta currículum. Les falta que alguien, ellas mismas para empezar, apunte lo que hacen en la columna correcta.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "No se trata de ignorar lo que no salió bien, ni de ponerte a aplaudirte con un pompón. Se trata de ir cambiando, poco a poco, las reglas de la cuenta. La próxima vez que te escuches decir «bah, no fue nada», prueba a preguntarte qué hubo detrás del resultado: el esfuerzo, las decisiones que tomaste, lo que aprendiste aunque no saliera perfecto. Un resultado nunca cuenta la historia entera. Y cuando te toque un fallo, míralo como mirarías el de una amiga: como un dato del que aprender, no como una sentencia sobre quién eres. Si te cuesta, el viernes escribe tres líneas: qué hice esta semana, qué aprendí y qué me costó y aun así hice. Verás que la lista es más larga de lo que pensabas.",
+      },
+      {
+        tipo: "p",
+        texto: "Quizá la pregunta no es «¿por qué nunca es suficiente?», sino:",
+      },
+      { tipo: "cita", texto: "«¿Quién decidió que solo cuenta lo que falta?»" },
+      {
+        tipo: "p",
+        texto:
+          "Si al leerlo has pensado «esto soy yo», no tienes que resolverlo sola. Estoy aquí para cuando quieras empezar.",
+      },
+    ],
+  },
   {
     slug: "esperar-a-sentirte-lista",
     titulo: "Esperar a sentirte lista",

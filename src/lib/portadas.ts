@@ -34,6 +34,8 @@ import texVentana from "@/assets/tex-ventana.webp";
 import texVentanaSm from "@/assets/tex-ventana@sm.webp";
 import texBrote from "@/assets/tex-brote.webp";
 import texBroteSm from "@/assets/tex-brote@sm.webp";
+import texBalanza from "@/assets/tex-balanza.webp";
+import texBalanzaSm from "@/assets/tex-balanza@sm.webp";
 
 export type Portada = { src: string; sm: string; w: number; h: number; wSm: number };
 
@@ -70,6 +72,10 @@ export const PORTADAS: Record<Articulo["imagen"], Portada> = {
   // «Single seedling sprouts grassy field», dominio público (CC0 1.0) vía
   // rawpixel. Virada al verde de marca.
   brote: { src: texBrote, sm: texBroteSm, w: 1024, h: 678, wSm: 640 },
+  // «Balance Scales» (c. 1940), de William Kieckhofel, Index of American Design:
+  // dominio público (CC0 1.0) vía rawpixel. Recortada para quitar la firma del
+  // pie y virada al verde de marca.
+  balanza: { src: texBalanza, sm: texBalanzaSm, w: 1024, h: 683, wSm: 640 },
 };
 
 export const srcSetPortada = (p: Portada) => `${p.sm} ${p.wSm}w, ${p.src} ${p.w}w`;
