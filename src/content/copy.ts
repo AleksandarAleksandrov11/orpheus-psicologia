@@ -10,6 +10,8 @@
    INICIO — mensaje principal
    ══════════════════════════════════════════════════════════════════ */
 
+import type { RutaLanding } from "./landings";
+
 export const HERO = {
   titulo: ["No necesitas", "exigirte más", "para sentirte", "suficiente."],
   /** Primera línea del titular que va en cursiva. */
@@ -224,6 +226,8 @@ export type Espacio = {
    * informe de enlaces internos.
    */
   enlace?: string;
+  /** Landing propia del área, si la tiene: allí llevan sus enlaces. */
+  landing?: RutaLanding;
 };
 
 export const ESPACIOS: Espacio[] = [
@@ -236,6 +240,7 @@ export const ESPACIOS: Espacio[] = [
     detalle:
       "Trabajaremos en tu autoconcepto y autoconocimiento para construir una imagen sólida y realista de ti. El objetivo es que aprendas a valorarte sin depender de la valoración externa o del rendimiento, pudiendo sostenerte incluso cuando dudes.",
     enlace: "Trabajar la autoestima en terapia",
+    landing: "/psicologa-autoestima-online",
     destacado: true,
   },
   {
@@ -247,6 +252,7 @@ export const ESPACIOS: Espacio[] = [
     detalle:
       "Identificar de dónde viene la autoexigencia, trabajar la culpa social al descanso y redefinir el éxito desde tu propio criterio y no desde expectativas externas.",
     enlace: "Trabajar la autoexigencia en terapia",
+    landing: "/psicologa-autoexigencia-perfeccionismo",
     destacado: true,
   },
   {
@@ -300,6 +306,7 @@ export const ESPACIOS: Espacio[] = [
     detalle:
       "Reconocer qué alimenta la duda constante, reducir el peso de la comparación y aprender a confiar en tu propio criterio incluso cuando no tengas la certeza o la validación que buscas.",
     enlace: "Trabajar la inseguridad en terapia",
+    landing: "/psicologa-inseguridad-confianza-en-ti",
     destacado: true,
   },
   {

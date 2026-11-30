@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { Boton, BotonEnlace } from "@/components/site/ui";
 import { SITE } from "@/content/site";
+import { medir } from "@/lib/medir";
 import {
   MAX_PUNTOS,
   OPCIONES,
@@ -92,6 +93,7 @@ export function TestAutoexigencia() {
         return;
       }
       setFase("final");
+      medir("test_completado");
     } catch {
       setErrorEnvio(mensajeError(null));
     } finally {

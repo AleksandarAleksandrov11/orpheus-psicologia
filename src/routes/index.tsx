@@ -287,9 +287,10 @@ function Inicio() {
                 <p className="relative mt-5 flex-1 text-[1.17rem] leading-[1.72] font-light text-on-dark md:text-[1.22rem]">
                   {e.inicio ?? e.breve}
                 </p>
+                {/* Cada especialidad tiene su propia página: allí va el enlace. */}
                 <Link
-                  to="/servicios"
-                  hash={e.slug}
+                  to={e.landing ?? "/servicios"}
+                  hash={e.landing ? undefined : e.slug}
                   className="link-draw relative mt-8 self-start text-[0.96rem] text-aloe"
                 >
                   {e.enlace ?? `Trabajar ${e.titulo.toLowerCase()} en terapia`}

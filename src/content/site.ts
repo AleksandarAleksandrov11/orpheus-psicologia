@@ -136,6 +136,21 @@ export const NAV = [
         descripcion: "Online en toda España, presencial en Madrid",
       },
       {
+        to: "/psicologa-autoestima-online",
+        label: "Autoestima",
+        descripcion: "Valorarte sin depender del visto bueno ajeno",
+      },
+      {
+        to: "/psicologa-autoexigencia-perfeccionismo",
+        label: "Autoexigencia",
+        descripcion: "Descansar sin culpa y tolerar el error",
+      },
+      {
+        to: "/psicologa-inseguridad-confianza-en-ti",
+        label: "Inseguridad",
+        descripcion: "Confiar en tu propio criterio",
+      },
+      {
         to: "/empresas",
         label: "Para empresas",
         descripcion: "Bienestar emocional en entornos de trabajo",

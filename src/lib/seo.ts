@@ -362,7 +362,13 @@ export function tarifasSchema(
   };
 }
 
-export function servicioSchema(s: { nombre: string; descripcion: string; slug: string }) {
+export function servicioSchema(s: {
+  nombre: string;
+  descripcion: string;
+  slug: string;
+  /** Página propia del servicio, si la tiene; si no, su ficha en /servicios. */
+  path?: string;
+}) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -371,7 +377,7 @@ export function servicioSchema(s: { nombre: string; descripcion: string; slug: s
     serviceType: "Psicoterapia",
     provider: { "@id": ID.organizacion },
     areaServed: { "@type": "Country", name: "España" },
-    url: absolute(`/servicios#${s.slug}`),
+    url: absolute(s.path ?? `/servicios#${s.slug}`),
     availableChannel: [
       {
         "@type": "ServiceChannel",

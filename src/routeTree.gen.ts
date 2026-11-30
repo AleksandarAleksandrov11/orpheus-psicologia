@@ -17,6 +17,9 @@ import { Route as PoliticaDeCookiesRouteImport } from './routes/politica-de-cook
 import { Route as PoliticaDePrivacidadRouteImport } from './routes/politica-de-privacidad'
 import { Route as PorQueOrpheusRouteImport } from './routes/por-que-orpheus'
 import { Route as PreguntasFrecuentesRouteImport } from './routes/preguntas-frecuentes'
+import { Route as PsicologaAutoestimaOnlineRouteImport } from './routes/psicologa-autoestima-online'
+import { Route as PsicologaAutoexigenciaPerfeccionismoRouteImport } from './routes/psicologa-autoexigencia-perfeccionismo'
+import { Route as PsicologaInseguridadConfianzaEnTiRouteImport } from './routes/psicologa-inseguridad-confianza-en-ti'
 import { Route as ServiciosRouteImport } from './routes/servicios'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SobreMiRouteImport } from './routes/sobre-mi'
@@ -68,6 +71,24 @@ const PreguntasFrecuentesRoute = PreguntasFrecuentesRouteImport.update({
   path: '/preguntas-frecuentes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PsicologaAutoestimaOnlineRoute =
+  PsicologaAutoestimaOnlineRouteImport.update({
+    id: '/psicologa-autoestima-online',
+    path: '/psicologa-autoestima-online',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PsicologaAutoexigenciaPerfeccionismoRoute =
+  PsicologaAutoexigenciaPerfeccionismoRouteImport.update({
+    id: '/psicologa-autoexigencia-perfeccionismo',
+    path: '/psicologa-autoexigencia-perfeccionismo',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PsicologaInseguridadConfianzaEnTiRoute =
+  PsicologaInseguridadConfianzaEnTiRouteImport.update({
+    id: '/psicologa-inseguridad-confianza-en-ti',
+    path: '/psicologa-inseguridad-confianza-en-ti',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServiciosRoute = ServiciosRouteImport.update({
   id: '/servicios',
   path: '/servicios',
@@ -128,6 +149,9 @@ export interface FileRoutesByFullPath {
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/por-que-orpheus': typeof PorQueOrpheusRoute
   '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/psicologa-autoestima-online': typeof PsicologaAutoestimaOnlineRoute
+  '/psicologa-autoexigencia-perfeccionismo': typeof PsicologaAutoexigenciaPerfeccionismoRoute
+  '/psicologa-inseguridad-confianza-en-ti': typeof PsicologaInseguridadConfianzaEnTiRoute
   '/servicios': typeof ServiciosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre-mi': typeof SobreMiRoute
@@ -148,6 +172,9 @@ export interface FileRoutesByTo {
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/por-que-orpheus': typeof PorQueOrpheusRoute
   '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/psicologa-autoestima-online': typeof PsicologaAutoestimaOnlineRoute
+  '/psicologa-autoexigencia-perfeccionismo': typeof PsicologaAutoexigenciaPerfeccionismoRoute
+  '/psicologa-inseguridad-confianza-en-ti': typeof PsicologaInseguridadConfianzaEnTiRoute
   '/servicios': typeof ServiciosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre-mi': typeof SobreMiRoute
@@ -169,6 +196,9 @@ export interface FileRoutesById {
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/por-que-orpheus': typeof PorQueOrpheusRoute
   '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/psicologa-autoestima-online': typeof PsicologaAutoestimaOnlineRoute
+  '/psicologa-autoexigencia-perfeccionismo': typeof PsicologaAutoexigenciaPerfeccionismoRoute
+  '/psicologa-inseguridad-confianza-en-ti': typeof PsicologaInseguridadConfianzaEnTiRoute
   '/servicios': typeof ServiciosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre-mi': typeof SobreMiRoute
@@ -191,6 +221,9 @@ export interface FileRouteTypes {
     | '/politica-de-privacidad'
     | '/por-que-orpheus'
     | '/preguntas-frecuentes'
+    | '/psicologa-autoestima-online'
+    | '/psicologa-autoexigencia-perfeccionismo'
+    | '/psicologa-inseguridad-confianza-en-ti'
     | '/servicios'
     | '/sitemap.xml'
     | '/sobre-mi'
@@ -211,6 +244,9 @@ export interface FileRouteTypes {
     | '/politica-de-privacidad'
     | '/por-que-orpheus'
     | '/preguntas-frecuentes'
+    | '/psicologa-autoestima-online'
+    | '/psicologa-autoexigencia-perfeccionismo'
+    | '/psicologa-inseguridad-confianza-en-ti'
     | '/servicios'
     | '/sitemap.xml'
     | '/sobre-mi'
@@ -231,6 +267,9 @@ export interface FileRouteTypes {
     | '/politica-de-privacidad'
     | '/por-que-orpheus'
     | '/preguntas-frecuentes'
+    | '/psicologa-autoestima-online'
+    | '/psicologa-autoexigencia-perfeccionismo'
+    | '/psicologa-inseguridad-confianza-en-ti'
     | '/servicios'
     | '/sitemap.xml'
     | '/sobre-mi'
@@ -252,6 +291,9 @@ export interface RootRouteChildren {
   PoliticaDePrivacidadRoute: typeof PoliticaDePrivacidadRoute
   PorQueOrpheusRoute: typeof PorQueOrpheusRoute
   PreguntasFrecuentesRoute: typeof PreguntasFrecuentesRoute
+  PsicologaAutoestimaOnlineRoute: typeof PsicologaAutoestimaOnlineRoute
+  PsicologaAutoexigenciaPerfeccionismoRoute: typeof PsicologaAutoexigenciaPerfeccionismoRoute
+  PsicologaInseguridadConfianzaEnTiRoute: typeof PsicologaInseguridadConfianzaEnTiRoute
   ServiciosRoute: typeof ServiciosRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreMiRoute: typeof SobreMiRoute
@@ -320,6 +362,27 @@ declare module '@tanstack/react-router' {
       path: '/preguntas-frecuentes'
       fullPath: '/preguntas-frecuentes'
       preLoaderRoute: typeof PreguntasFrecuentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/psicologa-autoestima-online': {
+      id: '/psicologa-autoestima-online'
+      path: '/psicologa-autoestima-online'
+      fullPath: '/psicologa-autoestima-online'
+      preLoaderRoute: typeof PsicologaAutoestimaOnlineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/psicologa-autoexigencia-perfeccionismo': {
+      id: '/psicologa-autoexigencia-perfeccionismo'
+      path: '/psicologa-autoexigencia-perfeccionismo'
+      fullPath: '/psicologa-autoexigencia-perfeccionismo'
+      preLoaderRoute: typeof PsicologaAutoexigenciaPerfeccionismoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/psicologa-inseguridad-confianza-en-ti': {
+      id: '/psicologa-inseguridad-confianza-en-ti'
+      path: '/psicologa-inseguridad-confianza-en-ti'
+      fullPath: '/psicologa-inseguridad-confianza-en-ti'
+      preLoaderRoute: typeof PsicologaInseguridadConfianzaEnTiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/servicios': {
@@ -404,6 +467,11 @@ const rootRouteChildren: RootRouteChildren = {
   PoliticaDePrivacidadRoute: PoliticaDePrivacidadRoute,
   PorQueOrpheusRoute: PorQueOrpheusRoute,
   PreguntasFrecuentesRoute: PreguntasFrecuentesRoute,
+  PsicologaAutoestimaOnlineRoute: PsicologaAutoestimaOnlineRoute,
+  PsicologaAutoexigenciaPerfeccionismoRoute:
+    PsicologaAutoexigenciaPerfeccionismoRoute,
+  PsicologaInseguridadConfianzaEnTiRoute:
+    PsicologaInseguridadConfianzaEnTiRoute,
   ServiciosRoute: ServiciosRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreMiRoute: SobreMiRoute,

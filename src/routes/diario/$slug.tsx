@@ -17,6 +17,8 @@ import { SITE } from "@/content/site";
 import { PORTADAS, fechaLarga, srcSetPortada } from "@/lib/portadas";
 import { articuloSchema, migasSchema, seo } from "@/lib/seo";
 
+import { LANDING_DE_CATEGORIA, landingPorRuta } from "@/content/landings";
+
 import { CtaFinal } from "../index";
 import retrato from "@/assets/melissa-avatar.webp";
 
@@ -190,6 +192,8 @@ function ArticuloPagina() {
   const { articulo } = Route.useLoaderData();
   const portada = PORTADAS[articulo.imagen];
   const minutos = tiempoLectura(articulo);
+  const rutaLanding = LANDING_DE_CATEGORIA[articulo.categoria];
+  const landing = rutaLanding ? landingPorRuta(rutaLanding) : null;
   const siguientes = ARTICULOS_RECIENTES.filter((a) => a.slug !== articulo.slug).slice(0, 2);
 
   return (
@@ -252,6 +256,22 @@ function ArticuloPagina() {
             {articulo.bloques.map((bloque, i) => (
               <BloqueRenderizado key={i} bloque={bloque} indice={i} />
             ))}
+
+            {/* Puente a la landing del tema, para quien se ha reconocido leyendo. */}
+            {landing ? (
+              <Reveal className="mt-11 rounded-2xl border border-rule bg-paper p-7 md:mt-16 md:p-9">
+                <p className="eyebrow text-olive">Si te has reconocido</p>
+                <p className="mt-4 font-display text-[1.3rem] leading-snug text-ink md:text-[1.5rem]">
+                  Esto también se trabaja en terapia.
+                </p>
+                <Link
+                  to={landing.ruta}
+                  className="link-draw mt-5 inline-block text-[0.99rem] text-cypress"
+                >
+                  {landing.enlace}
+                </Link>
+              </Reveal>
+            ) : null}
 
             {/* Firma */}
             <Reveal className="mt-11 md:mt-16 flex flex-col gap-6 border-t border-rule pt-10 sm:flex-row sm:items-center">

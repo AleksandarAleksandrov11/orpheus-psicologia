@@ -293,7 +293,7 @@ function Servicios() {
                   </p>
                   <hr className="rule-fade-dark mt-9" />
                   <Link
-                    to="/contacto"
+                    to={e.landing ?? "/contacto"}
                     className="link-draw mt-6 self-start text-[0.99rem] text-aloe"
                   >
                     {/* Cada área nombra la suya: tres enlaces idénticos al mismo

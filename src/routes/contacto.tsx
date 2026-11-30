@@ -25,6 +25,7 @@ import {
 } from "@/components/site/ui";
 import { CTA_FINAL, ESPACIOS, FAQ } from "@/content/copy";
 import { SITE, esPendiente } from "@/content/site";
+import { medir } from "@/lib/medir";
 import { absolute, migasSchema, seo } from "@/lib/seo";
 
 import texMontanas from "@/assets/tex-montanas.webp";
@@ -282,6 +283,7 @@ function Contacto() {
         return;
       }
       setEnviado(true);
+      medir("form_contacto_enviado");
     } catch {
       setErrorEnvio("No he podido enviar tu mensaje desde aquí.");
     } finally {

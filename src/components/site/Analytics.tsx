@@ -18,6 +18,7 @@ import { Analytics as VercelAnalytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { GTM_ID } from "@/content/site";
 import { leerConsentimiento, suscribirConsentimiento } from "@/lib/consent";
+import { eventoDeEnlace, medir } from "@/lib/medir";
 
 declare global {
   interface Window {
@@ -41,6 +42,27 @@ const ID_SCRIPT = "gtm-orpheus";
  */
 let rutaAnterior: string | null = null;
 let almacenamiento: "granted" | "denied" | null = null;
+let escuchandoClics = false;
+
+/**
+ * Clics que cuentan como conversión (WhatsApp, teléfono, correo, reservar).
+ * Un único oyente para toda la web: así no hay que tocar cada botón y los
+ * que se añadan después también se miden.
+ */
+function escucharClics() {
+  if (escuchandoClics) return;
+  escuchandoClics = true;
+  document.addEventListener(
+    "click",
+    (e) => {
+      const enlace = (e.target as Element | null)?.closest?.("a[href]");
+      if (!(enlace instanceof HTMLAnchorElement)) return;
+      const evento = eventoDeEnlace(enlace);
+      if (evento) medir(evento);
+    },
+    { capture: true },
+  );
+}
 
 /** Avisa a Google del estado de la analítica solo cuando cambia. */
 function fijarAnalitica(valor: "granted" | "denied") {
@@ -78,6 +100,7 @@ function GoogleTagManager() {
   useEffect(() => {
     cargarGoogleTagManager();
     fijarAnalitica("granted");
+    escucharClics();
   }, []);
 
   // La web es una aplicación de una sola página: tras la primera carga, cada
