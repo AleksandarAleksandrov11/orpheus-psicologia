@@ -8,7 +8,6 @@
  */
 
 import { Link } from "@tanstack/react-router";
-import { BadgeCheck } from "lucide-react";
 
 import { Layout } from "@/components/site/Layout";
 import { Parallax, Reveal } from "@/components/site/motion";
@@ -21,9 +20,9 @@ import {
   Migas,
 } from "@/components/site/ui";
 import { articuloPorSlug } from "@/content/articulos";
-import { HISTORIA, PRIMERA_SESION, SESIONES } from "@/content/copy";
-import { LANDINGS, type Landing } from "@/content/landings";
-import { RESENAS_GOOGLE } from "@/content/resenas";
+import { HISTORIA, SESIONES } from "@/content/copy";
+import { LANDINGS, PRIMERA_EVALUACION, type Landing } from "@/content/landings";
+import { MarquesinaResenas } from "@/components/site/MarquesinaResenas";
 import { SITE } from "@/content/site";
 import { faqSchema, migasSchema, seo, servicioSchema } from "@/lib/seo";
 
@@ -69,7 +68,6 @@ export function headLanding(l: Landing) {
 
 export function LandingServicio({ landing }: { landing: Landing }) {
   const foto = FOTOS[landing.foto];
-  const resena = RESENAS_GOOGLE.find((r) => r.nombre === landing.resena && r.publicar);
   const articulos = landing.articulos.flatMap((slug) => {
     const a = articuloPorSlug(slug);
     return a ? [a] : [];
@@ -222,13 +220,17 @@ export function LandingServicio({ landing }: { landing: Landing }) {
 
       {/* ═══════════════════ PRIMERA SESIÓN ═══════════════════ */}
       <section className="shell section-y" aria-labelledby="landing-primera">
+        <Antetitulo>{PRIMERA_EVALUACION.eyebrow}</Antetitulo>
         <Reveal>
-          <h2 id="landing-primera" className="display-md max-w-2xl text-ink">
-            La primera sesión es solo una conversación.
+          <h2 id="landing-primera" className="display-md mt-6 max-w-2xl text-ink">
+            {PRIMERA_EVALUACION.titulo}
           </h2>
         </Reveal>
-        <ol className="mt-12 grid gap-5 md:grid-cols-3">
-          {PRIMERA_SESION.pasos.map((p, i) => (
+        <Reveal delay={80}>
+          <p className="lede mt-6 max-w-2xl">{PRIMERA_EVALUACION.lede}</p>
+        </Reveal>
+        <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {PRIMERA_EVALUACION.pasos.map((p, i) => (
             <Reveal
               as="li"
               key={p.n}
@@ -236,7 +238,7 @@ export function LandingServicio({ landing }: { landing: Landing }) {
               className="rounded-2xl border border-rule bg-linen p-7 md:p-8"
             >
               <span className="eyebrow text-olive tabular-nums">{p.n}</span>
-              <h3 className="mt-5 font-display text-[1.35rem] leading-snug text-ink">{p.t}</h3>
+              <h3 className="mt-5 font-display text-[1.3rem] leading-snug text-ink">{p.t}</h3>
               <p className="mt-3 text-[1rem] leading-relaxed font-light text-ink-muted">{p.d}</p>
             </Reveal>
           ))}
@@ -252,48 +254,8 @@ export function LandingServicio({ landing }: { landing: Landing }) {
         </Reveal>
       </section>
 
-      {/* ═══════════════════ RESEÑA ═══════════════════ */}
-      {resena ? (
-        <section
-          className="relative overflow-hidden border-y border-rule bg-paper"
-          aria-labelledby="landing-resena"
-        >
-          <div className="grain absolute inset-0" aria-hidden="true" />
-          <div className="relative z-10 shell section-y">
-            <div className="mx-auto max-w-3xl">
-              <Reveal>
-                <h2 id="landing-resena" className="display-sm text-ink">
-                  Lo que cuentan quienes ya han dado el paso.
-                </h2>
-              </Reveal>
-              <Reveal delay={120}>
-                <figure className="mt-10 border-l-2 border-olive/40 pl-6 md:pl-9">
-                  <blockquote className="font-display text-[1.2rem] leading-[1.55] text-ink md:text-[1.4rem]">
-                    «{resena.texto}»
-                  </blockquote>
-                  <figcaption className="mt-6 text-[0.98rem] text-ink">
-                    {resena.nombre}
-                    {resena.verificada ? (
-                      <span className="mt-1.5 flex items-center gap-1.5 text-[0.86rem] font-light text-cypress">
-                        <BadgeCheck className="size-3.5" strokeWidth={1.7} aria-hidden="true" />
-                        Reseña verificada en Google
-                      </span>
-                    ) : null}
-                  </figcaption>
-                </figure>
-              </Reveal>
-              <Reveal delay={200}>
-                <Link
-                  to="/testimonios"
-                  className="link-draw mt-9 inline-block text-[0.96rem] text-cypress"
-                >
-                  Leer más opiniones
-                </Link>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-      ) : null}
+      {/* ═══════════════════ RESEÑAS ═══════════════════ */}
+      <MarquesinaResenas />
 
       {/* ═══════════════════ PREGUNTAS ═══════════════════ */}
       <section className="shell section-y" aria-labelledby="landing-faq">
@@ -305,6 +267,12 @@ export function LandingServicio({ landing }: { landing: Landing }) {
           </Reveal>
           <Reveal delay={120}>
             <Acordeon items={landing.faq} />
+            <Link
+              to="/preguntas-frecuentes"
+              className="link-draw mt-8 inline-block text-[0.99rem] text-cypress"
+            >
+              Otras preguntas frecuentes
+            </Link>
           </Reveal>
         </div>
       </section>

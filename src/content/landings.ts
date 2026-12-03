@@ -33,8 +33,6 @@ export type Landing = {
   identificacion: { h2: string; items: string[] };
   enfoque: { h2: string; parrafos: string[] };
   faq: { q: string; a: string }[];
-  /** Nombre de una reseña real de `resenas.ts`. */
-  resena: string;
   /** Slugs de 2-3 artículos del Diario sobre el tema. */
   articulos: string[];
   /** Ofrecer el test de autoexigencia como entrada suave. */
@@ -97,7 +95,6 @@ export const LANDINGS: Landing[] = [
         a: "Pueden convivir, pero no son lo mismo. Lo vemos en la primera sesión.",
       },
     ],
-    resena: "R. B. G.",
     articulos: [
       "cuando-la-autoexigencia-se-disfraza-de-responsabilidad",
       "el-descanso-no-se-gana",
@@ -158,7 +155,6 @@ export const LANDINGS: Landing[] = [
         a: "Lo hablamos en la primera sesión, según tus objetivos.",
       },
     ],
-    resena: "Elena Arma",
     articulos: [
       "conversacion-que-repites-en-tu-cabeza-al-llegar-a-casa",
       "compararte-no-te-informa-te-resta",
@@ -195,9 +191,9 @@ export const LANDINGS: Landing[] = [
       ],
     },
     enfoque: {
-      h2: "No se trata de quererte más por decreto.",
+      h2: "La autoestima no se construye obligándote a ver lo bueno de ti.",
       parrafos: [
-        "Trabajar la autoestima no es repetirte frases bonitas frente al espejo. Se construye entendiendo de dónde viene la voz que te juzga, qué aprendiste sobre lo que había que hacer para valer y qué cosas has dejado de reconocerte. Cuando eso se ve, se puede empezar a cambiar cómo te tratas en el día a día.",
+        "Obligarte a pensar en positivo o repetirte frases bonitas frente al espejo no suele funcionar: la voz que te juzga sigue ahí. La autoestima se construye entendiendo de dónde viene esa voz, qué aprendiste sobre lo que había que hacer para valer y qué cosas has dejado de reconocerte. Cuando eso se ve, se puede empezar a cambiar cómo te tratas en el día a día.",
         "No aplico un protocolo cerrado. Empezamos comprendiendo tu historia y lo que sostiene hoy tu malestar. Después trabajamos en lo concreto: cómo te hablas, cómo gestionas el error, cómo recibes un halago y cómo pones límites sin culpa. El ritmo lo marcamos juntas.",
       ],
     },
@@ -215,7 +211,6 @@ export const LANDINGS: Landing[] = [
         a: "Sí. Es por videollamada cifrada, desde cualquier lugar de España.",
       },
     ],
-    resena: "Mercedes Igual Vázquez",
     articulos: [
       "por-que-te-cuesta-aceptar-un-cumplido",
       "compararte-no-te-informa-te-resta",
@@ -223,6 +218,39 @@ export const LANDINGS: Landing[] = [
     ],
   },
 ];
+
+/**
+ * Primera sesión de las landings. Texto de Melissa: deja claro que no es solo
+ * una conversación para conocerse, sino una evaluación psicológica con
+ * orientación terapéutica.
+ */
+export const PRIMERA_EVALUACION = {
+  eyebrow: "Nuestro primer encuentro",
+  titulo: "¿Cómo es la primera sesión?",
+  lede: "Es una sesión de evaluación psicológica y orientación terapéutica.",
+  pasos: [
+    {
+      n: "01",
+      t: "Primera evaluación",
+      d: "Exploraremos qué te ocurre, qué dificultades estás experimentando y cómo afectan a tu día a día.",
+    },
+    {
+      n: "02",
+      t: "Conocer tu historia",
+      d: "Identificaremos experiencias, aprendizajes y patrones que puedan estar influyendo en la forma en la que te percibes y te relacionas contigo.",
+    },
+    {
+      n: "03",
+      t: "Identificar necesidades",
+      d: "Valoraremos qué aspectos necesitas trabajar y qué objetivos terapéuticos podemos establecer.",
+    },
+    {
+      n: "04",
+      t: "Plan de intervención",
+      d: "Definiremos cómo abordar tu proceso terapéutico, adaptando el trabajo a tus necesidades y circunstancias.",
+    },
+  ],
+} as const;
 
 export const landingPorRuta = (ruta: RutaLanding) => LANDINGS.find((l) => l.ruta === ruta)!;
 
