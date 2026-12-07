@@ -52,6 +52,71 @@ export type Articulo = {
 
 export const ARTICULOS: Articulo[] = [
   {
+    slug: "lo-que-buscas-cuando-te-comparas",
+    titulo: "Lo que buscas cuando te comparas",
+    descripcion:
+      "Por qué te comparas tanto con los demás, qué pregunta se esconde detrás y cómo dejar de medirte con una vara que siempre te hace perder.",
+    entradilla:
+      "Quizá no miras a los demás por envidia, sino para responder una pregunta que llevas dentro.",
+    categoria: "Autoestima",
+    fecha: "2026-12-07",
+    lectura: 3,
+    imagen: "lago",
+    alt: "Lago en calma al amanecer con la niebla posada sobre el agua y la orilla arbolada al fondo",
+    bloques: [
+      {
+        tipo: "p",
+        texto:
+          "Estás en la cola del súper, o en la cama a punto de dormir, y abres el móvil «un segundito». Y ahí aparece: una chica de tu edad que acaba de ascender, o que se ha comprado el piso, o que parece tener la vida tan ordenada que hasta su café sale de anuncio. Te llega ese pellizco. Cierras la app y te quedas con una sensación rara, mezcla de «qué bien por ella» y «qué mal por mí».",
+      },
+      {
+        tipo: "p",
+        texto:
+          "No es envidia mala ni falta de generosidad. Compararnos es de lo más humano que hay: es la forma que tenemos de situarnos, de saber dónde estamos. El problema no es mirar, es cómo miras. Y si eres autoexigente, tu mirada suele tener unas cuantas trampas que casi nunca ves.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "La primera es que comparas tu por dentro con su por fuera. Tú sabes que ese ascenso tuyo te costó dos meses de dudar si valías, que ayer lloraste de puro agotamiento en el baño de la oficina, que hay un proyecto que no te atreves a enseñar. De ella solo ves la foto con la sonrisa. Es como comparar tu casa un martes por la noche con una de catálogo.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "La segunda es que eliges con quién. Te comparas con quien va más adelante, con la que «ya lo tiene todo», y casi nunca con quien va por detrás. Y si por casualidad lo haces, no cuenta: «es que ella no se exige tanto como yo». Gana siempre la comparación que te deja peor.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Y la tercera es que la meta se mueve. Te dices «cuando llegue a donde está ella, estaré tranquila», y cuando llegas descubres que ya has puesto la vara un poco más arriba, porque ahora ya no eres la que está empezando. Con esas reglas, perder está garantizado. Y no es porque te falte valor: es que el juego está trucado.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Lo más interesante, y lo que más me encuentro, es lo que hay debajo. Casi toda comparación esconde una pregunta que no nos atrevemos a decir en voz alta: «¿voy bien?», «¿valgo?», «¿me van a aceptar?». Miramos fuera para ver si dentro estamos a salvo. Y como el móvil nunca da una respuesta definitiva, la calma dura lo que tardas en deslizar el dedo y que aparezca la siguiente persona.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "¿Qué podemos hacer? Yo empezaría por tratar ese pellizco como una pista y no como un castigo. Cuando te llegue, pregúntate qué es exactamente lo que te ha tocado. Casi nunca es «ser ella» entera; suele ser algo concreto: tener tiempo para ti, atreverte a decir que no, sentirte segura hablando en público. Ahí hay un deseo tuyo esperando a que lo mires.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Otro truco: compárate con la tú de hace un año. No para exigirte más, sino para ver el camino que ya has hecho y que desde dentro no se nota. Y si hay cuentas que siempre te dejan peor, no hace falta que te vayas de las redes, pero sí puedes decidir con cuáles te quedas.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "La comparación no se apaga a base de fuerza de voluntad. Se va aflojando a medida que te conoces mejor y necesitas menos que alguien de fuera te diga cómo vas.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Si te cuesta salir de ahí, podemos mirarlo juntas con calma. Sin prisa y sin compararte con nadie.",
+      },
+    ],
+  },
+  {
     slug: "lo-que-logras-pesa-poco-lo-que-fallas-pesa-una-tonelada",
     titulo: "Lo que logras pesa poco; lo que fallas pesa una tonelada",
     tituloCorto: "Logros que pesan poco",
