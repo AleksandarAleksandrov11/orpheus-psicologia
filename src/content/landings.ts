@@ -10,10 +10,14 @@
  * no se escriben aquí: se leen de `SESIONES`, para que no se desfasen.
  */
 
+import { HERO } from "./copy";
+
 export type RutaLanding =
   | "/psicologa-autoestima-online"
   | "/psicologa-autoexigencia-perfeccionismo"
   | "/psicologa-inseguridad-confianza-en-ti";
+
+export type FotoLanding = "sofa" | "trabajo" | "retrato";
 
 export type Landing = {
   ruta: RutaLanding;
@@ -28,9 +32,17 @@ export type Landing = {
   keywords: string[];
   h1: string;
   entradilla: string;
-  foto: "sofa" | "trabajo" | "retrato";
-  fotoAlt: string;
-  identificacion: { h2: string; items: string[] };
+  /** Foto de la presentación («Quién te acompaña»). */
+  foto: FotoLanding;
+  /** Foto del hero, a la derecha. Distinta de la anterior en la misma página. */
+  fotoHero: FotoLanding;
+  /**
+   * Lema bajo el H1, copiado del hero de la portada. Con él, la entradilla es el
+   * subtítulo de la portada.
+   */
+  lema?: string;
+  /** Lista de situaciones propia. Sin ella, la landing usa la de la portada. */
+  identificacion?: { h2: string; items: string[] };
   enfoque: { h2: string; parrafos: string[] };
   faq: { q: string; a: string }[];
   /** Slugs de 2-3 artículos del Diario sobre el tema. */
@@ -56,20 +68,10 @@ export const LANDINGS: Landing[] = [
       "no sé descansar sin culpa",
     ],
     h1: "Psicología para la autoexigencia y el perfeccionismo",
-    entradilla:
-      "Soy Melissa González, psicóloga general sanitaria. Acompaño a personas que no saben parar sin sentir que deberían estar haciendo algo más.",
+    lema: HERO.titulo.join(" "),
+    entradilla: HERO.subtitulo,
     foto: "trabajo",
-    fotoAlt: "Melissa González, psicóloga, trabajando con su tableta",
-    identificacion: {
-      h2: "Descansar no debería sentirse como una falta.",
-      items: [
-        "Terminas el día agotada y piensas «no he hecho nada especial».",
-        "El domingo por la noche te examinas: ¿he hecho suficiente esta semana?",
-        "Descansas, pero con la lista de pendientes recitándose en la cabeza.",
-        "Te cuesta pedir ayuda porque «yo puedo con todo».",
-        "Te dices «no seas vaga» y lo llamas disciplina.",
-      ],
-    },
+    fotoHero: "retrato",
     enfoque: {
       h2: "Querer hacerlo bien no es el problema.",
       parrafos: [
@@ -120,7 +122,7 @@ export const LANDINGS: Landing[] = [
     entradilla:
       "Soy Melissa González, psicóloga general sanitaria. Te ayudo a entender tus dudas, a compararte menos y a decidir sin tener que preguntar a tres personas antes.",
     foto: "retrato",
-    fotoAlt: "Melissa González, psicóloga general sanitaria",
+    fotoHero: "sofa",
     identificacion: {
       h2: "Dudas de ti incluso cuando todo va bien.",
       items: [
@@ -179,7 +181,7 @@ export const LANDINGS: Landing[] = [
     entradilla:
       "Soy Melissa González, psicóloga general sanitaria. Te acompaño a construir una valoración de ti misma que no se hunda cuando algo sale mal ni dependa de que los demás te den el visto bueno.",
     foto: "sofa",
-    fotoAlt: "Melissa González en su consulta, sentada en un sofá verde con una taza",
+    fotoHero: "trabajo",
     identificacion: {
       h2: "Tu valor no depende de que alguien te dé el visto bueno.",
       items: [

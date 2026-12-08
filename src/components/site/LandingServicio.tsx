@@ -23,20 +23,47 @@ import { articuloPorSlug } from "@/content/articulos";
 import { HISTORIA, SESIONES } from "@/content/copy";
 import { LANDINGS, PRIMERA_EVALUACION, type Landing } from "@/content/landings";
 import { MarquesinaResenas } from "@/components/site/MarquesinaResenas";
+import { Reconoces } from "@/components/site/Reconoces";
 import { SITE } from "@/content/site";
 import { faqSchema, migasSchema, seo, servicioSchema } from "@/lib/seo";
 
 import melissaSofa from "@/assets/melissa-sobre-mi.webp";
 import melissaTrabajo from "@/assets/melissa-trabajo.webp";
 import melissaRetrato from "@/assets/melissa-inicio.webp";
+import melissaRetratoSm from "@/assets/melissa-inicio@sm.webp";
 
 import { CtaFinal } from "@/routes/index";
 
 const FOTOS = {
-  sofa: { src: melissaSofa, width: 960, height: 1200, ratio: "4 / 5" },
-  trabajo: { src: melissaTrabajo, width: 800, height: 800, ratio: "1 / 1" },
-  retrato: { src: melissaRetrato, width: 960, height: 1200, ratio: "4 / 5" },
+  sofa: {
+    src: melissaSofa,
+    width: 960,
+    height: 1200,
+    ratio: "4 / 5",
+    alt: "Melissa González en su consulta, sentada en un sofá verde con una taza",
+  },
+  trabajo: {
+    src: melissaTrabajo,
+    width: 800,
+    height: 800,
+    ratio: "1 / 1",
+    alt: "Melissa González, psicóloga, trabajando con su tableta",
+  },
+  retrato: {
+    src: melissaRetrato,
+    sm: melissaRetratoSm,
+    width: 960,
+    height: 1200,
+    ratio: "4 / 5",
+    alt: "Melissa González, psicóloga general sanitaria",
+  },
 } as const;
+
+/**
+ * Presentación de «Quién te acompaña»: abre con el nombre y enlaza con el
+ * primer párrafo de su historia, para no escribirlo dos veces.
+ */
+const PRESENTACION = `Mi nombre es ${SITE.psicologa.nombre}, soy psicóloga y d${HISTORIA.parrafos[0].slice(1)}`;
 
 const SESION = SESIONES[0];
 
@@ -68,6 +95,7 @@ export function headLanding(l: Landing) {
 
 export function LandingServicio({ landing }: { landing: Landing }) {
   const foto = FOTOS[landing.foto];
+  const fotoHero = FOTOS[landing.fotoHero];
   const articulos = landing.articulos.flatMap((slug) => {
     const a = articuloPorSlug(slug);
     return a ? [a] : [];
@@ -94,73 +122,118 @@ export function LandingServicio({ landing }: { landing: Landing }) {
             ]}
           />
 
-          <div className="max-w-3xl">
-            <p className="eyebrow anim-fade flex items-center gap-3 text-olive">
-              <span aria-hidden="true" className="inline-block h-px w-8 bg-olive/50" />
-              Terapia online en toda España
-            </p>
-            <h1 className="display-lg anim-fade-up mt-7 text-ink">{landing.h1}</h1>
-            <p className="lede anim-fade-up mt-8 max-w-2xl" style={{ animationDelay: "0.25s" }}>
-              {landing.entradilla}
-            </p>
+          <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+            <div>
+              <p className="eyebrow anim-fade flex items-center gap-3 text-olive">
+                <span aria-hidden="true" className="inline-block h-px w-8 bg-olive/50" />
+                Terapia online en toda España
+              </p>
+              <h1 className="display-lg anim-fade-up mt-7 text-ink">{landing.h1}</h1>
+              {landing.lema ? (
+                <h2
+                  className="anim-fade-up mt-7 font-display text-[1.6rem] leading-[1.2] text-cypress italic md:text-[2.1rem]"
+                  style={{ animationDelay: "0.2s" }}
+                >
+                  {landing.lema}
+                </h2>
+              ) : null}
+              <p className="lede anim-fade-up mt-7 max-w-2xl" style={{ animationDelay: "0.3s" }}>
+                {landing.entradilla}
+              </p>
 
-            <div
-              className="anim-fade-up mt-10 flex flex-wrap items-center gap-3"
-              style={{ animationDelay: "0.4s" }}
-            >
-              <BotonEnlace to="/contacto">Reservar primera sesión</BotonEnlace>
-              <BotonExterno
-                href={SITE.contacto.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                variante="outline"
-                flecha={false}
+              <div
+                className="anim-fade-up mt-10 flex flex-wrap items-center gap-3"
+                style={{ animationDelay: "0.4s" }}
               >
-                Hablar por WhatsApp
-              </BotonExterno>
+                <BotonEnlace to="/contacto">Reservar primera sesión</BotonEnlace>
+                <BotonExterno
+                  href={SITE.contacto.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variante="outline"
+                  flecha={false}
+                >
+                  Hablar por WhatsApp
+                </BotonExterno>
+              </div>
+
+              <p
+                className="anim-fade mt-8 text-[0.93rem] font-light text-ink-faint"
+                style={{ animationDelay: "0.55s" }}
+              >
+                {SITE.psicologa.titulo} · Colegiada {SITE.psicologa.colegiada} ·{" "}
+                {SITE.psicologa.colegio}
+              </p>
             </div>
 
-            <p
-              className="anim-fade mt-8 text-[0.93rem] font-light text-ink-faint"
-              style={{ animationDelay: "0.55s" }}
-            >
-              {SITE.psicologa.titulo} · Colegiada {SITE.psicologa.colegiada} ·{" "}
-              {SITE.psicologa.colegio}
-            </p>
+            {/* Retrato a la derecha, como en la portada. En móvil va debajo del
+                texto: lo primero que se ve es el titular de la búsqueda. */}
+            <div className="relative mx-auto w-full max-w-[17rem] sm:max-w-[21rem] lg:max-w-[26rem]">
+              <div className="anim-fade relative aspect-[4/5]" style={{ animationDelay: "0.35s" }}>
+                <span
+                  aria-hidden="true"
+                  className="anim-breathe absolute inset-[-8%] rounded-[3rem] bg-aloe/45 blur-2xl"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-[-3%] rounded-[2.6rem] border border-cedar/35"
+                />
+                <img
+                  src={fotoHero.src}
+                  srcSet={
+                    "sm" in fotoHero ? `${fotoHero.sm} 480w, ${fotoHero.src} 960w` : undefined
+                  }
+                  sizes="(min-width: 1024px) 26rem, (min-width: 640px) 21rem, 17rem"
+                  alt={fotoHero.alt}
+                  width={fotoHero.width}
+                  height={fotoHero.height}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="sync"
+                  className="relative h-full w-full rounded-[2rem] object-cover"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ═══════════════════ ¿TE RECONOCES? ═══════════════════ */}
-      <section
-        className="relative overflow-hidden border-y border-rule bg-paper"
-        aria-labelledby="landing-identificacion"
-      >
-        <div className="grain absolute inset-0" aria-hidden="true" />
-        <div className="relative z-10 shell section-y grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <Reveal>
-            <h2 id="landing-identificacion" className="display-md text-ink">
-              {landing.identificacion.h2}
-            </h2>
-          </Reveal>
-          <ul className="border-t border-rule">
-            {landing.identificacion.items.map((item, i) => (
-              <Reveal
-                as="li"
-                key={item}
-                delay={i * 60}
-                className="flex gap-5 border-b border-rule py-5 text-[1.08rem] leading-relaxed font-light text-ink-muted md:text-[1.15rem]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="mt-[0.7em] inline-block h-px w-5 shrink-0 bg-olive/60"
-                />
-                {item}
-              </Reveal>
-            ))}
-          </ul>
+      {landing.identificacion ? (
+        <section
+          className="relative overflow-hidden border-y border-rule bg-paper"
+          aria-labelledby="landing-identificacion"
+        >
+          <div className="grain absolute inset-0" aria-hidden="true" />
+          <div className="relative z-10 shell section-y grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+            <Reveal>
+              <h2 id="landing-identificacion" className="display-md text-ink">
+                {landing.identificacion.h2}
+              </h2>
+            </Reveal>
+            <ul className="border-t border-rule">
+              {landing.identificacion.items.map((item, i) => (
+                <Reveal
+                  as="li"
+                  key={item}
+                  delay={i * 60}
+                  className="flex gap-5 border-b border-rule py-5 text-[1.08rem] leading-relaxed font-light text-ink-muted md:text-[1.15rem]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mt-[0.7em] inline-block h-px w-5 shrink-0 bg-olive/60"
+                  />
+                  {item}
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : (
+        <div className="border-y border-rule bg-paper">
+          <Reconoces />
         </div>
-      </section>
+      )}
 
       {/* ═══════════════════ ENFOQUE ═══════════════════ */}
       <section className="shell section-y" aria-labelledby="landing-enfoque">
@@ -187,7 +260,7 @@ export function LandingServicio({ landing }: { landing: Landing }) {
           <Reveal variant="scale" className="mx-auto w-full max-w-sm lg:max-w-none">
             <Figura
               src={foto.src}
-              alt={landing.fotoAlt}
+              alt={foto.alt}
               ratio={foto.ratio}
               width={foto.width}
               height={foto.height}
@@ -202,17 +275,17 @@ export function LandingServicio({ landing }: { landing: Landing }) {
                 Conozco ese lugar desde <em className="italic">dentro</em>.
               </h2>
             </Reveal>
-            {[HISTORIA.parrafos[0], HISTORIA.parrafos[1], HISTORIA.parrafos[7]].map((p, i) => (
+            {[PRESENTACION, HISTORIA.parrafos[1], HISTORIA.parrafos[7]].map((p, i) => (
               <Reveal key={i} delay={80 + i * 80}>
                 <p className="mt-6 text-[1.08rem] leading-[1.8] font-light text-on-dark-muted">
                   {p}
                 </p>
               </Reveal>
             ))}
-            <Reveal delay={320}>
-              <Link to="/sobre-mi" className="link-draw mt-8 inline-block text-[0.99rem] text-aloe">
+            <Reveal delay={320} className="mt-9">
+              <BotonEnlace to="/sobre-mi" variante="ghost-dark">
                 Conocer mi historia
-              </Link>
+              </BotonEnlace>
             </Reveal>
           </div>
         </div>
