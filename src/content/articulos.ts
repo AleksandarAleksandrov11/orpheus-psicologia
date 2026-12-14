@@ -45,12 +45,83 @@ export type Articulo = {
     | "diente"
     | "ventana"
     | "brote"
-    | "balanza";
+    | "balanza"
+    | "ovillo";
   alt: string;
   bloques: Bloque[];
 };
 
 export const ARTICULOS: Articulo[] = [
+  {
+    slug: "si-no-lo-hago-yo-saldra-mal",
+    titulo: "«Si no lo hago yo, saldrá mal»",
+    descripcion:
+      "Por qué te cuesta tanto soltar el control, qué hay debajo de la necesidad de supervisarlo todo y pequeños pasos para empezar a confiar más.",
+    entradilla:
+      "El control no nace de querer mandar. Suele nacer de haber aprendido que, si no vigilas, algo se rompe.",
+    categoria: "Autoexigencia",
+    fecha: "2026-12-14",
+    lectura: 3,
+    imagen: "ovillo",
+    alt: "Un ovillo de lana sobre una tela de rayas, con el hilo suelto en primer plano",
+    bloques: [
+      {
+        tipo: "p",
+        texto:
+          "Lo has delegado. Lo has explicado bien, incluso has dicho «tú tranquila, hazlo a tu manera». Y a la media hora ya estás mirando cómo va, «solo por si acaso». O acabas rehaciéndolo tú, porque así tardas menos. O llevas una lista, y luego otra lista con la lista de la lista, porque dejar algo solo en la cabeza te da vértigo.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "De fuera pareces eficiente, organizada, de esas personas en las que se puede confiar. Por dentro, puede que sientas que si sueltas un segundo, algo se va a caer.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Lo que más me encuentro detrás de esto es que el control casi nunca nace de las ganas de mandar. Nace de haber aprendido, en algún momento, que si no estás pendiente algo sale mal. Quizá te tocó ser la que lo tenía todo bajo control porque nadie más lo hacía, o porque equivocarse salía caro. Y controlar es una manera de reducir la incertidumbre: lo revisas y te tranquilizas. Funciona. Ese es el problema.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Porque tiene letra pequeña. Cada vez que revisas y todo está bien, tu cabeza concluye «menos mal que miré», no «habría salido bien igualmente». Así el control se alimenta solo: cuanto más lo haces, más necesario parece.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Y no sale gratis. Cansa, porque estar pendiente de todo es un trabajo invisible que no se acaba nunca. Y de ahí viene también eso de que te cueste tanto descansar: ¿cómo vas a parar si eres tú quien lo sostiene todo? Por eso, cuando por fin te sientas en el sofá, aparece la culpa, ese «debería estar mirando lo del jueves».",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Además, a quien recibe tu supervisión le llega un mensaje que tú no querías mandar: «no me fío de que lo hagas bien».",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Soltar no se hace de golpe, y no hace falta. Prueba con algo pequeño, de bajo riesgo: un encargo que no revisas, un plan de sábado que dejas sin cerrar del todo, la lavadora puesta de una forma que no es la tuya. Deja que salga «al 80 %» y observa qué pasa de verdad, no lo que habías imaginado que pasaría. Casi siempre pasa bastante menos.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Cambia también la pregunta que te haces. En lugar de «¿cómo evito que salga mal?», prueba con «si sale mal, ¿qué haría?». Es sorprendente lo mucho que se calma la cabeza cuando sabes que, pase lo que pase, tendrías recursos para afrontarlo.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Y avísate de que al soltar vas a notar inquietud en el cuerpo, ese cosquilleo de «algo se me olvida». No significa que lo estés haciendo mal. Significa que estás haciendo algo nuevo.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Soltar el control no es dejar de cuidar. Es confiar un poco más en que sabrías responder a lo que venga, sin tener que haberlo previsto todo.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Si te reconoces en esto, hablarlo en terapia puede ayudarte a entender de dónde viene tu necesidad de control, para que no tengas que sostenerlo todo tú sola.",
+      },
+    ],
+  },
   {
     slug: "lo-que-buscas-cuando-te-comparas",
     titulo: "Lo que buscas cuando te comparas",
