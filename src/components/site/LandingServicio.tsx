@@ -8,6 +8,7 @@
  */
 
 import { Link } from "@tanstack/react-router";
+import { PhoneCall, Star } from "lucide-react";
 
 import { Layout } from "@/components/site/Layout";
 import { Parallax, Reveal } from "@/components/site/motion";
@@ -24,7 +25,8 @@ import { HISTORIA, SESIONES } from "@/content/copy";
 import { LANDINGS, PRIMERA_EVALUACION, type Landing } from "@/content/landings";
 import { MarquesinaResenas } from "@/components/site/MarquesinaResenas";
 import { Reconoces } from "@/components/site/Reconoces";
-import { SITE } from "@/content/site";
+import { TOTAL_EN_GOOGLE, VALORACION_GOOGLE } from "@/content/resenas";
+import { SITE, esPendiente } from "@/content/site";
 import { faqSchema, migasSchema, seo, servicioSchema } from "@/lib/seo";
 
 import melissaSofa from "@/assets/melissa-sobre-mi.webp";
@@ -101,9 +103,11 @@ export function LandingServicio({ landing }: { landing: Landing }) {
     return a ? [a] : [];
   });
   const otras = LANDINGS.filter((l) => l.ruta !== landing.ruta);
+  const enfocada = landing.enfocada === true;
+  const hayGoogle = !esPendiente(SITE.social.googleReviews);
 
   return (
-    <Layout>
+    <Layout enfocada={enfocada}>
       {/* ═══════════════════ HERO ═══════════════════ */}
       <section className="aurora grain relative overflow-hidden pt-28 pb-16 md:pt-40 md:pb-28">
         <Parallax
@@ -114,13 +118,15 @@ export function LandingServicio({ landing }: { landing: Landing }) {
         </Parallax>
 
         <div className="relative z-10 shell">
-          <Migas
-            items={[
-              { nombre: "Inicio", path: "/" },
-              { nombre: "Terapia individual", path: "/servicios" },
-              { nombre: landing.tema },
-            ]}
-          />
+          {enfocada ? null : (
+            <Migas
+              items={[
+                { nombre: "Inicio", path: "/" },
+                { nombre: "Terapia individual", path: "/servicios" },
+                { nombre: landing.tema },
+              ]}
+            />
+          )}
 
           <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
             <div>
@@ -153,9 +159,31 @@ export function LandingServicio({ landing }: { landing: Landing }) {
                   variante="outline"
                   flecha={false}
                 >
-                  Hablar por WhatsApp
+                  {enfocada ? "Consúltame sin compromiso" : "Hablar por WhatsApp"}
                 </BotonExterno>
               </div>
+
+              {/* Confianza desde el primer vistazo: la puntuación y el número
+                  de valoraciones son los de la ficha de Google, que se abre al
+                  pulsar. */}
+              {enfocada && hayGoogle ? (
+                <a
+                  href={SITE.social.googleReviews}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="anim-fade link-draw mt-6 inline-flex items-center gap-2 text-[0.98rem] text-ink"
+                  style={{ animationDelay: "0.5s" }}
+                >
+                  <Star
+                    className="size-4 fill-current text-cypress"
+                    strokeWidth={1.4}
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {VALORACION_GOOGLE} en Google · {TOTAL_EN_GOOGLE} reseñas
+                  </span>
+                </a>
+              ) : null}
 
               <p
                 className="anim-fade mt-8 text-[0.93rem] font-light text-ink-faint"
@@ -316,19 +344,52 @@ export function LandingServicio({ landing }: { landing: Landing }) {
             </Reveal>
           ))}
         </ol>
-        <Reveal delay={200}>
-          <p className="prose-body mt-10 max-w-2xl">
-            {SESION.titulo}: {SESION.duracion}, online por videollamada cifrada, {SESION.precio}. La
-            primera sesión tiene la misma tarifa que las siguientes.{" "}
-            <Link to="/tarifas" className="link-draw text-cypress">
-              Ver tarifa y condiciones
-            </Link>
-          </p>
-        </Reveal>
+        {enfocada ? (
+          <Reveal delay={200}>
+            <div className="mt-10 flex flex-col gap-6 rounded-2xl border border-rule bg-paper p-7 md:flex-row md:items-center md:justify-between md:gap-10 md:p-9">
+              <div className="flex gap-5">
+                <span
+                  aria-hidden="true"
+                  className="mt-1 grid size-11 shrink-0 place-items-center rounded-full border border-rule-strong text-cypress"
+                >
+                  <PhoneCall className="size-5" strokeWidth={1.5} />
+                </span>
+                <div>
+                  <h3 className="font-display text-[1.35rem] leading-snug text-ink">
+                    Llamada informativa gratuita
+                  </h3>
+                  <p className="mt-2 max-w-xl text-[1.02rem] leading-relaxed font-light text-ink-muted">
+                    Antes de decidirte, puedes pedir una llamada de 10 a 15 minutos para conocer
+                    cómo trabajo y resolver tus primeras dudas. Sin compromiso.
+                  </p>
+                </div>
+              </div>
+              <BotonExterno
+                href={SITE.contacto.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                variante="outline"
+                className="shrink-0 self-start md:self-auto"
+              >
+                Pedir la llamada gratuita
+              </BotonExterno>
+            </div>
+          </Reveal>
+        ) : (
+          <Reveal delay={200}>
+            <p className="prose-body mt-10 max-w-2xl">
+              {SESION.titulo}: {SESION.duracion}, online por videollamada cifrada, {SESION.precio}.
+              La primera sesión tiene la misma tarifa que las siguientes.{" "}
+              <Link to="/tarifas" className="link-draw text-cypress">
+                Ver tarifa y condiciones
+              </Link>
+            </p>
+          </Reveal>
+        )}
       </section>
 
       {/* ═══════════════════ RESEÑAS ═══════════════════ */}
-      <MarquesinaResenas />
+      <MarquesinaResenas sinEnlacesInternos={enfocada} />
 
       {/* ═══════════════════ PREGUNTAS ═══════════════════ */}
       <section className="shell section-y" aria-labelledby="landing-faq">
@@ -350,57 +411,61 @@ export function LandingServicio({ landing }: { landing: Landing }) {
         </div>
       </section>
 
-      {/* ═══════════════════ SEGUIR EXPLORANDO ═══════════════════ */}
-      <section className="shell pb-4" aria-labelledby="landing-explorar">
-        <div className="border-t border-rule pt-12 md:pt-16">
-          <h2 id="landing-explorar" className="display-sm text-ink">
-            Si quieres seguir explorándolo.
-          </h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-16">
-            <div>
-              <p className="eyebrow text-ink-faint">En el Diario</p>
-              <ul className="mt-5 space-y-4">
-                {articulos.map((a) => (
-                  <li key={a.slug}>
-                    <Link
-                      to="/diario/$slug"
-                      params={{ slug: a.slug }}
-                      className="link-draw font-display text-[1.15rem] leading-snug text-ink hover:text-cypress"
-                    >
-                      {a.titulo}
-                    </Link>
-                  </li>
-                ))}
-                {landing.test ? (
-                  <li>
-                    <Link
-                      to="/test-autoexigencia"
-                      className="link-draw font-display text-[1.15rem] leading-snug text-ink hover:text-cypress"
-                    >
-                      Hacer el test de autoexigencia
-                    </Link>
-                  </li>
-                ) : null}
-              </ul>
+      {enfocada ? null : (
+        <>
+          {/* ═══════════════════ SEGUIR EXPLORANDO ═══════════════════ */}
+          <section className="shell pb-4" aria-labelledby="landing-explorar">
+            <div className="border-t border-rule pt-12 md:pt-16">
+              <h2 id="landing-explorar" className="display-sm text-ink">
+                Si quieres seguir explorándolo.
+              </h2>
+              <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-16">
+                <div>
+                  <p className="eyebrow text-ink-faint">En el Diario</p>
+                  <ul className="mt-5 space-y-4">
+                    {articulos.map((a) => (
+                      <li key={a.slug}>
+                        <Link
+                          to="/diario/$slug"
+                          params={{ slug: a.slug }}
+                          className="link-draw font-display text-[1.15rem] leading-snug text-ink hover:text-cypress"
+                        >
+                          {a.titulo}
+                        </Link>
+                      </li>
+                    ))}
+                    {landing.test ? (
+                      <li>
+                        <Link
+                          to="/test-autoexigencia"
+                          className="link-draw font-display text-[1.15rem] leading-snug text-ink hover:text-cypress"
+                        >
+                          Hacer el test de autoexigencia
+                        </Link>
+                      </li>
+                    ) : null}
+                  </ul>
+                </div>
+                <div>
+                  <p className="eyebrow text-ink-faint">Otras especialidades</p>
+                  <ul className="mt-5 space-y-4">
+                    {otras.map((l) => (
+                      <li key={l.ruta}>
+                        <Link
+                          to={l.ruta}
+                          className="link-draw font-display text-[1.15rem] leading-snug text-ink hover:text-cypress"
+                        >
+                          {l.h1}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
-            <div>
-              <p className="eyebrow text-ink-faint">Otras especialidades</p>
-              <ul className="mt-5 space-y-4">
-                {otras.map((l) => (
-                  <li key={l.ruta}>
-                    <Link
-                      to={l.ruta}
-                      className="link-draw font-display text-[1.15rem] leading-snug text-ink hover:text-cypress"
-                    >
-                      {l.h1}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+          </section>
+        </>
+      )}
 
       <CtaFinal />
     </Layout>

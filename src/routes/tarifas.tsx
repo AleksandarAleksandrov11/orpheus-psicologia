@@ -19,7 +19,7 @@ export const Route = createFileRoute("/tarifas")({
     seo({
       title: "Tarifas de terapia online",
       description:
-        "Sesión individual de 65 €, 50 minutos online por videollamada cifrada. La primera sesión y las siguientes tienen la misma tarifa. Con Melissa González.",
+        "Sesión individual de 60 €, 50 minutos online por videollamada cifrada. La primera sesión y las siguientes tienen la misma tarifa. Con Melissa González.",
       path: "/tarifas",
       image: "/og/og-servicios.jpg",
       imageAlt: "Orpheus Psicología: tarifas de terapia online",

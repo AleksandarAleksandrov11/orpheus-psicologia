@@ -4,7 +4,7 @@ import { LEGAL_NAV, NAV_PLANO, SITE, esPendiente } from "@/content/site";
 import { abrirPreferenciasCookies } from "@/lib/consent";
 import { Lira } from "./ui";
 
-export function Footer() {
+export function Footer({ enfocada = false }: { enfocada?: boolean } = {}) {
   const anio = new Date().getFullYear();
   const colegiadaPendiente = esPendiente(SITE.psicologa.colegiada);
   // En /contacto la propia página ya enseña correo, teléfono e Instagram con
@@ -42,21 +42,25 @@ export function Footer() {
         </div>
 
         {/* Navegación */}
-        <nav className="md:col-span-4" aria-label="Mapa del sitio">
-          <h2 className="eyebrow text-on-dark-faint">Navegación</h2>
-          <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-            {NAV_PLANO.map((l) => (
-              <li key={l.to}>
-                <Link
-                  to={l.to}
-                  className="link-draw text-[1.01rem] font-light text-on-dark-muted transition-colors duration-400 hover:text-on-dark"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {enfocada ? (
+          <div className="hidden md:col-span-4 md:block" aria-hidden="true" />
+        ) : (
+          <nav className="md:col-span-4" aria-label="Mapa del sitio">
+            <h2 className="eyebrow text-on-dark-faint">Navegación</h2>
+            <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              {NAV_PLANO.map((l) => (
+                <li key={l.to}>
+                  <Link
+                    to={l.to}
+                    className="link-draw text-[1.01rem] font-light text-on-dark-muted transition-colors duration-400 hover:text-on-dark"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
         {/* Contacto */}
         <div className="md:col-span-3">
@@ -85,40 +89,42 @@ export function Footer() {
               </>
             )}
 
-            <li className="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-1">
-              {enContacto ? null : (
+            {enfocada ? null : (
+              <li className="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-1">
+                {enContacto ? null : (
+                  <a
+                    href={SITE.social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram de Orpheus Psicología"
+                    className="inline-flex items-center gap-2.5 transition-colors duration-400 hover:text-on-dark"
+                  >
+                    <Instagram className="size-4 shrink-0" strokeWidth={1.4} aria-hidden="true" />
+                    {SITE.social.instagramHandle}
+                  </a>
+                )}
                 <a
-                  href={SITE.social.instagram}
+                  href={SITE.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram de Orpheus Psicología"
-                  className="inline-flex items-center gap-2.5 transition-colors duration-400 hover:text-on-dark"
+                  aria-label="LinkedIn de Orpheus Psicología"
+                  className="inline-flex items-center transition-colors duration-400 hover:text-on-dark"
                 >
-                  <Instagram className="size-4 shrink-0" strokeWidth={1.4} aria-hidden="true" />
-                  {SITE.social.instagramHandle}
+                  <Linkedin className="size-4 shrink-0" strokeWidth={1.4} aria-hidden="true" />
+                  <span className="sr-only">LinkedIn</span>
                 </a>
-              )}
-              <a
-                href={SITE.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn de Orpheus Psicología"
-                className="inline-flex items-center transition-colors duration-400 hover:text-on-dark"
-              >
-                <Linkedin className="size-4 shrink-0" strokeWidth={1.4} aria-hidden="true" />
-                <span className="sr-only">LinkedIn</span>
-              </a>
-              <a
-                href={SITE.social.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="TikTok de Orpheus Psicología"
-                className="inline-flex items-center transition-colors duration-400 hover:text-on-dark"
-              >
-                <Music2 className="size-4 shrink-0" strokeWidth={1.4} aria-hidden="true" />
-                <span className="sr-only">TikTok</span>
-              </a>
-            </li>
+                <a
+                  href={SITE.social.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="TikTok de Orpheus Psicología"
+                  className="inline-flex items-center transition-colors duration-400 hover:text-on-dark"
+                >
+                  <Music2 className="size-4 shrink-0" strokeWidth={1.4} aria-hidden="true" />
+                  <span className="sr-only">TikTok</span>
+                </a>
+              </li>
+            )}
           </ul>
           <p className="mt-6 text-[0.89rem] leading-relaxed font-light text-on-dark-faint">
             {SITE.modalidades.join(" · ")}

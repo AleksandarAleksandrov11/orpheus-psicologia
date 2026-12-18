@@ -220,6 +220,13 @@ export const TOTAL_RESENAS = RESENAS_PUBLICADAS.length;
  */
 export const TOTAL_EN_GOOGLE = [...RESENAS_GOOGLE, ...RESENAS].filter((r) => r.verificada).length;
 
+/**
+ * Puntuación media de la ficha de Google. Dato facilitado por Melissa: la
+ * ficha no se consulta desde la web, así que si cambiara hay que actualizarlo
+ * aquí.
+ */
+export const VALORACION_GOOGLE = 5;
+
 const MESES = [
   "enero",
   "febrero",

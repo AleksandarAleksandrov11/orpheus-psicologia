@@ -34,7 +34,12 @@ import { Reveal } from "./motion";
 /** Segundos que tarda una tarjeta en recorrer su propio ancho. */
 const SEGUNDOS_POR_TARJETA = 8;
 
-export function MarquesinaResenas() {
+export function MarquesinaResenas({
+  sinEnlacesInternos = false,
+}: {
+  /** En las landings enfocadas en el contacto no se sale a otras páginas del sitio. */
+  sinEnlacesInternos?: boolean;
+} = {}) {
   const resenas = RESENAS_PUBLICADAS;
   // Falso en el primer pintado (servidor y cliente coinciden) y verdadero
   // en cuanto hidrata: es lo que mantiene una sola copia en el HTML.
@@ -96,9 +101,11 @@ export function MarquesinaResenas() {
         </Reveal>
 
         <Reveal delay={200} className="shell mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <BotonEnlace to="/testimonios" variante="outline">
-            Leer todas las reseñas
-          </BotonEnlace>
+          {sinEnlacesInternos ? null : (
+            <BotonEnlace to="/testimonios" variante="outline">
+              Leer todas las reseñas
+            </BotonEnlace>
+          )}
           {/* Cypress y no ink-faint: sobre la banda sage el gris claro se
               quedaba en 4,35:1. */}
           <p className="text-[0.96rem] font-light text-cypress">

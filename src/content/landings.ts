@@ -45,6 +45,12 @@ export type Landing = {
   identificacion?: { h2: string; items: string[] };
   enfoque: { h2: string; parrafos: string[] };
   faq: { q: string; a: string }[];
+  /**
+   * Versión enfocada en el contacto, pensada para tráfico de pago: sin menú, sin
+   * enlaces a otras secciones, sin precio, con llamada informativa gratuita,
+   * valoración de Google junto a los botones y botón flotante de WhatsApp.
+   */
+  enfocada?: boolean;
   /** Slugs de 2-3 artículos del Diario sobre el tema. */
   articulos: string[];
   /** Ofrecer el test de autoexigencia como entrada suave. */
@@ -177,9 +183,10 @@ export const LANDINGS: Landing[] = [
       "cómo mejorar la autoestima con terapia",
       "psicóloga autoestima",
     ],
-    h1: "Psicología para la autoestima",
+    h1: "Psicóloga para la autoestima online",
     entradilla:
-      "Soy Melissa González, psicóloga general sanitaria. Te acompaño a construir una valoración de ti misma que no se hunda cuando algo sale mal ni dependa de que los demás te den el visto bueno.",
+      "Soy Melissa González, psicóloga general sanitaria. Te acompaño a construir una valoración propia que no se hunda cuando algo sale mal ni dependa de que los demás te den el visto bueno.",
+    enfocada: true,
     foto: "sofa",
     fotoHero: "trabajo",
     identificacion: {
@@ -196,7 +203,7 @@ export const LANDINGS: Landing[] = [
       h2: "La autoestima no se construye obligándote a ver lo bueno de ti.",
       parrafos: [
         "Obligarte a pensar en positivo o repetirte frases bonitas frente al espejo no suele funcionar: la voz que te juzga sigue ahí. La autoestima se construye entendiendo de dónde viene esa voz, qué aprendiste sobre lo que había que hacer para valer y qué cosas has dejado de reconocerte. Cuando eso se ve, se puede empezar a cambiar cómo te tratas en el día a día.",
-        "No aplico un protocolo cerrado. Empezamos comprendiendo tu historia y lo que sostiene hoy tu malestar. Después trabajamos en lo concreto: cómo te hablas, cómo gestionas el error, cómo recibes un halago y cómo pones límites sin culpa. El ritmo lo marcamos juntas.",
+        "No aplico un protocolo cerrado. Empezamos comprendiendo tu historia y lo que sostiene hoy tu malestar. Después trabajamos en lo concreto: cómo te hablas, cómo gestionas el error, cómo recibes un halago y cómo pones límites sin culpa. El ritmo lo marcamos de común acuerdo.",
       ],
     },
     faq: [

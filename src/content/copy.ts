@@ -462,7 +462,7 @@ export const SESIONES = [
     etiqueta: "Acompañamiento",
     duracion: "50 minutos",
     canal: "Online · Videollamada cifrada",
-    precio: "65 €",
+    precio: "60 €",
     resumen:
       "Un espacio de trabajo terapéutico individualizado, adaptado a tus necesidades y a los objetivos de tu proceso.",
     incluye: [
@@ -485,6 +485,7 @@ export const CANCELACION =
 /** Notas al pie del bloque de tarifas. */
 export const TARIFAS_NOTAS = [
   "Si prefieres terapia presencial en Madrid, escríbeme y vemos las opciones disponibles.",
+  "La tarifa puede variar en la modalidad presencial, en función de la disponibilidad existente.",
   CANCELACION,
 ] as const;
 
@@ -608,7 +609,7 @@ export const FAQ = [
   },
   {
     q: "¿Cuánto cuesta una sesión?",
-    a: "Cada sesión individual cuesta 65 € y dura 50 minutos, online por videollamada cifrada. La primera sesión y las sesiones posteriores mantienen la misma tarifa, y la frecuencia se acuerda conjuntamente según tu proceso. Tienes todos los detalles en la página de tarifas.",
+    a: "Cada sesión individual cuesta 60 € y dura 50 minutos, online por videollamada cifrada. La primera sesión y las sesiones posteriores mantienen la misma tarifa, y la frecuencia se acuerda conjuntamente según tu proceso. Tienes todos los detalles en la página de tarifas.",
   },
   {
     q: "¿Cuánto dura un proceso terapéutico?",

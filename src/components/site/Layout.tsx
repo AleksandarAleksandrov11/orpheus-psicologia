@@ -1,13 +1,24 @@
 import { useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, type ReactNode } from "react";
-import { Nav } from "./Nav";
+import { Nav, NavEnfocada } from "./Nav";
+import { BotonWhatsApp } from "./BotonWhatsApp";
 import { Footer } from "./Footer";
 import { CookieConsent } from "./CookieConsent";
 import { BarraReserva } from "./BarraReserva";
 import { Analitica } from "./Analytics";
 import { useRevealScanner } from "@/lib/motion";
 
-export function Layout({ children }: { children: ReactNode }) {
+/**
+ * `enfocada`: versión para landings de contacto. Cabecera mínima sin menú, pie
+ * solo con lo legal y el contacto, sin barra de reserva y con WhatsApp flotante.
+ */
+export function Layout({
+  children,
+  enfocada = false,
+}: {
+  children: ReactNode;
+  enfocada?: boolean;
+}) {
   const { pathname, hash } = useLocation();
   const rutaPrevia = useRef<string | null>(null);
   useRevealScanner(pathname);
@@ -43,12 +54,12 @@ export function Layout({ children }: { children: ReactNode }) {
       <a href="#contenido" className="skip-link">
         Saltar al contenido
       </a>
-      <Nav />
+      {enfocada ? <NavEnfocada /> : <Nav />}
       <main id="contenido" className="flex-1">
         {children}
       </main>
-      <Footer />
-      <BarraReserva />
+      <Footer enfocada={enfocada} />
+      {enfocada ? <BotonWhatsApp /> : <BarraReserva />}
       <CookieConsent />
       <Analitica />
     </div>

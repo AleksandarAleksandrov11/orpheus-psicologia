@@ -340,3 +340,25 @@ export function Nav() {
     </>
   );
 }
+
+/**
+ * Cabecera de las landings enfocadas en el contacto: la marca, sin enlace, y un
+ * único botón. Sin menú ni salidas a otras secciones.
+ */
+export function NavEnfocada() {
+  return (
+    <header className="fixed inset-x-0 top-0 z-[70] border-b border-rule/70 bg-bone/85 backdrop-blur-xl">
+      <div className="shell flex h-[var(--nav-h)] items-center justify-between gap-6 md:h-20">
+        <span aria-label={SITE.name} className="text-ink">
+          <Marca />
+        </span>
+        <Link
+          to="/contacto"
+          className="btn-base btn-fill btn-solid inline-flex px-5 py-3 text-[0.68rem] sm:px-6"
+        >
+          <span className="relative z-10">Reservar sesión</span>
+        </Link>
+      </div>
+    </header>
+  );
+}
