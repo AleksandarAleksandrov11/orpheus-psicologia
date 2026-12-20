@@ -53,6 +53,66 @@ export type Articulo = {
 
 export const ARTICULOS: Articulo[] = [
   {
+    slug: "la-pregunta-que-casi-nunca-te-haces-que-necesito",
+    titulo: "La pregunta que casi nunca te haces: ¿qué necesito?",
+    tituloCorto: "¿Qué necesito?",
+    descripcion:
+      "Cómo conocerte mejor, entender lo que sientes y aprender a sentirte bien contigo: pequeños ejercicios para empezar hoy.",
+    entradilla: "Sabes qué necesita tu trabajo, tu familia, tu casa. ¿Y tú?",
+    categoria: "Autoestima",
+    fecha: "2026-12-20",
+    lectura: 3,
+    imagen: "hoja",
+    alt: "Una hoja verde flotando sobre el agua en calma",
+    bloques: [
+      {
+        tipo: "p",
+        texto:
+          "Te preguntan «¿qué te apetece cenar?» y te quedas en blanco. Respondes «lo que queráis», «me da igual», «lo que os venga bien». Y no es que no tengas preferencias: es que llevas tanto tiempo atenta a lo que hay que hacer, a lo que necesitan los demás, a lo que se espera de ti, que has perdido práctica en escucharte.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Pasa muchísimo con las personas autoexigentes. Estamos muy entrenadas en rendir, en resolver, en estar a la altura, y muy poco en preguntarnos cómo estamos. Sabes perfectamente qué necesita tu trabajo, tu familia y tu casa. ¿Y tú?",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Esto importa más de lo que parece. Cuando no sabes qué sientes ni qué necesitas, buscas la respuesta fuera: en la opinión de los demás, en los resultados, en la comparación con otras. Cuanto mejor te conoces, menos necesitas que alguien de fuera te diga si vas bien. Y una emoción, aunque incomode, no es un incendio que hay que apagar rápido: es un mensaje. Te dice qué te importa, dónde has llegado a tu límite, qué te falta.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Conocerte no es sentarte una hora a mirarte el ombligo ni descubrir de golpe quién eres. Es ir juntando datos pequeños, igual que cuando conoces a alguien nuevo y poco a poco vas viendo cómo es.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Puedes empezar con algo de un minuto: una vez al día, mientras se hace el café o vas en el metro, pregúntate «¿cómo estoy?, ¿dónde lo noto en el cuerpo?, ¿qué necesito ahora?». No tiene que salir bien, basta con contestar. Y si te sale «mal» o «agobiada», que son cajones enormes, intenta afinar un poco: ¿estoy cansada, decepcionada, sobrepasada, sola, con miedo? Ponerle un nombre más preciso suele hacer que pese menos.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Con el tiempo empiezas a ver patrones, y ahí es donde de verdad te conoces: que te exiges más los domingos por la noche, que te comparas más cuando vas agotada, que hay personas con las que terminas vacía y otras con las que te sientes más tú. No hace falta cambiarlo todo; solo mirarlo.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Un último detalle, que es el que más cambia las cosas: el tono. Háblate como a alguien a quien quieres conocer, no como a alguien a quien evalúas. No es lo mismo un «¿qué me pasa?» dicho con reproche que un «¿qué me está pasando?» dicho con curiosidad.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Sentirte bien contigo no significa estar contenta todos los días. Significa poder estar contigo en lo que sea, también en lo incómodo, sin hacerte la guerra. No se consigue de un día para otro, pero cada vez que te preguntas «¿qué necesito?» y de verdad escuchas la respuesta, estás practicando algo que se parece mucho a la amabilidad.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "Y si hacerlo sola se te hace cuesta arriba, para eso está la terapia: un espacio para conocerte con alguien al lado.",
+      },
+    ],
+  },
+  {
     slug: "si-no-lo-hago-yo-saldra-mal",
     titulo: "«Si no lo hago yo, saldrá mal»",
     descripcion:
