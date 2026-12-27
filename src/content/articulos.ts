@@ -48,10 +48,69 @@ export type Articulo = {
     | "balanza"
     | "ovillo";
   alt: string;
+  /** Slugs de artículos ya publicados con los que enlaza al final. */
+  relacionados?: string[];
   bloques: Bloque[];
 };
 
 export const ARTICULOS: Articulo[] = [
+  {
+    slug: "que-es-la-autoexigencia",
+    titulo: "Autoexigencia: qué es, señales y qué implica vivir así",
+    tituloCorto: "Qué es la autoexigencia",
+    tituloSeo: "Autoexigencia: qué es, señales y cómo te afecta",
+    descripcion:
+      "Qué es la autoexigencia, cómo reconocerla y qué coste tiene en tu descanso, tus logros y tus relaciones. Explicado por una psicóloga.",
+    entradilla:
+      "Puede que hoy hayas sacado adelante un montón de cosas y que, al acostarte, la única que te venga a la cabeza sea la que se quedó pendiente. Si te suena, quédate un momento. Quizá no lo llames autoexigencia, porque para ti es simplemente hacer las cosas bien, y es muy comprensible.",
+    categoria: "Autoexigencia",
+    fecha: "2026-12-27",
+    imagen: "sendero",
+    alt: "Sendero entre árboles altos con luz filtrándose entre las ramas",
+    relacionados: [
+      "cuando-la-autoexigencia-se-disfraza-de-responsabilidad",
+      "lo-que-logras-pesa-poco-lo-que-fallas-pesa-una-tonelada",
+      "el-descanso-no-se-gana",
+      "si-no-lo-hago-yo-saldra-mal",
+    ],
+    bloques: [
+      { tipo: "h2", texto: "Qué es la autoexigencia" },
+      {
+        tipo: "p",
+        texto:
+          "Es la forma en la que te pides rendir, responder y comportarte. Querer llegar lejos puede ser precioso, te mueve y te ayuda a aprender. Empieza a doler cuando sientes que tu valor depende de conseguirlo, y un despiste en una reunión se convierte en un «no sirvo para esto». No es un diagnóstico ni un defecto tuyo, es una manera de tratarte que aprendiste y que, con calma, se puede revisar.",
+      },
+      { tipo: "h2", texto: "Señales de que la tuya te está pesando" },
+      {
+        tipo: "p",
+        texto:
+          "A veces se nota en que consigues algo que llevabas meses deseando y a los diez minutos ya estás pensando en lo siguiente, casi sin darte tiempo a alegrarte, o en que alguien te felicita y contestas que tampoco era para tanto. Otras veces aparece cuando prefieres quedarte hasta las nueve antes que pedirle a un compañero que se encargue, porque explicarlo te llevaría más y te preocupa que no salga igual.",
+      },
+      {
+        tipo: "p",
+        texto:
+          "También se cuela en el sofá, cuando por fin te sientas y tu cabeza sigue con la lavadora, el correo y el mensaje sin contestar, o en ese domingo por la tarde en el que te sientes mal por «no haber aprovechado». Y en lo que todavía no te has permitido empezar: el curso, el proyecto o la conversación que esperan a que puedas hacerlo perfecto.",
+      },
+      { tipo: "h2", texto: "Lo que implica en tu día a día" },
+      {
+        tipo: "p",
+        texto:
+          "Desde fuera suele parecer responsabilidad, y por eso es fácil que nadie te pregunte cómo estás. Por dentro puede sentirse como un cansancio que no se va, tensión, noches en las que cuesta dormir, menos paciencia con quienes más quieres y una dificultad para disfrutar incluso de lo que sale bien. Estas señales también pueden tener otras causas, así que, si se mantienen, mereces que un profesional sanitario las mire contigo.",
+      },
+      { tipo: "h2", texto: "De dónde viene" },
+      {
+        tipo: "p",
+        texto:
+          "Cada historia es distinta. Puede que aprendieras que te miraban más cuando sacabas buenas notas, que había poco margen para fallar o que poder con todo era tu forma de no preocupar a nadie. Seguramente aquello te ayudó entonces, y no hay nada que reprocharte. Hoy puedes preguntarte, con cariño, cuánto te está costando.",
+      },
+      { tipo: "h2", texto: "Por dónde empezar" },
+      {
+        tipo: "p",
+        texto:
+          "No hace falta que dejes de querer hacer las cosas bien. Prueba a fijarte, durante una semana, en qué te dices justo después de terminar algo: si te das un momento o si subes el listón sin avisarte. Si quieres mirarlo con más calma, tienes el test de autoexigencia, pensado para orientarte, y en terapia podemos entender qué está sosteniendo esa presión en tu caso.",
+      },
+    ],
+  },
   {
     slug: "la-pregunta-que-casi-nunca-te-haces-que-necesito",
     titulo: "La pregunta que casi nunca te haces: ¿qué necesito?",

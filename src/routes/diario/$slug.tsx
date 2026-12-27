@@ -194,6 +194,9 @@ function ArticuloPagina() {
   const minutos = tiempoLectura(articulo);
   const rutaLanding = LANDING_DE_CATEGORIA[articulo.categoria];
   const landing = rutaLanding ? landingPorRuta(rutaLanding) : null;
+  const relacionados = (articulo.relacionados ?? [])
+    .map((slug) => articuloPorSlug(slug))
+    .filter((r): r is Articulo => Boolean(r));
   const siguientes = ARTICULOS_RECIENTES.filter((a) => a.slug !== articulo.slug).slice(0, 2);
 
   return (
@@ -256,6 +259,26 @@ function ArticuloPagina() {
             {articulo.bloques.map((bloque, i) => (
               <BloqueRenderizado key={i} bloque={bloque} indice={i} />
             ))}
+
+            {/* Artículos del Diario con los que enlaza este. */}
+            {relacionados.length > 0 ? (
+              <Reveal className="mt-11 md:mt-16">
+                <p className="eyebrow text-olive">Sigue leyendo sobre esto</p>
+                <ul className="mt-5 grid gap-3">
+                  {relacionados.map((r) => (
+                    <li key={r.slug}>
+                      <Link
+                        to="/diario/$slug"
+                        params={{ slug: r.slug }}
+                        className="link-draw font-display text-[1.2rem] leading-snug text-cypress"
+                      >
+                        {r.tituloCorto ?? r.titulo}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ) : null}
 
             {/* Puente a la landing del tema, para quien se ha reconocido leyendo. */}
             {landing ? (
